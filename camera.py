@@ -83,7 +83,12 @@ def hfov_for_clip(mp4_path, exiftool_bin="exiftool"):
     model, lens, stab = read_camera_settings(
         mp4_path, exiftool_bin
     )
-
+    if model is None and lens is None and stab is None:
+        raise ValueError(
+            f"No GoPro camera information found in {os.path.basename(mp4_path)}. "
+            "This usually means the file was converted, trimmed or compressed "
+            "(for example in VLC). Use the original file from the camera."
+        )
     # match it against the known configurations
     return lookup_hfov(model, lens, stab)
 
